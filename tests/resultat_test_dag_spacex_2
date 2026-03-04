@@ -1,0 +1,9 @@
+[1m============================= test session starts ==============================[0m
+platform linux -- Python 3.10.13, pytest-8.0.2, pluggy-1.3.0
+rootdir: /opt/airflow
+plugins: time-machine-2.13.0, anyio-4.0.0
+[1mcollecting ... [0m[1mcollecting 5 items                                                             [0m[1mcollected 5 items                                                              [0m
+
+tests/test_dag_spacex_2.py [32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m.[0m[32m                                         [100%][0m
+
+[32m============================== [32m[1m5 passed[0m[32m in 1.22s[0m[32m ===============================[0m

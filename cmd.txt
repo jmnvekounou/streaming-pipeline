@@ -1,0 +1,47 @@
+docker container prune
+docker image prune
+docker volume prune
+
+dc up -d
+
+docker exec -it spacex-pipeline-webserver-1 bash
+pip install -r /opt/airflow/requirements.txt
+
+docker-compose run --rm webserver airflow db init
+
+docker-compose exec postgres psql -U airflow -d airflow
+\dt : Liste toutes les tables
+\d nom_de_la_table
+\q : Pour quitter
+
+
+docker exec -it spacex-pipeline-webserver-1 airflow dags list
+docker exec -it spacex-pipeline-webserver-1 airflow dags trigger news_automation
+docker exec -it spacex-pipeline-spark-master-1 bash
+pip install cassandra-driver
+docker exec -it cassandra cqlsh -u cassandra -p cassandra localhost 9042
+
+
+docker network inspect spacex-pipeline_confluent
+docker network rm spacex-pipeline_confluent
+docker stop spacex-pipeline-webserver-run-dd75f5e65675
+
+docker logs grafana --tail 50
+docker restart grafana
+
+docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' cassandra
+
+docker cp kafka-producer.py spacex-pipeline-webserver-1:/opt/airflow/dags/producer.py
+
+docker exec -u 0 -it spacex-pipeline-webserver-1 pip install pytest
+
+docker exec -it spacex-pipeline-webserver-1 bash
+
+pytest -p no:cacheprovider /opt/airflow/tests/test_dag_newsapi.py
+
+docker exec -it spacex-pipeline-webserver-1 bash -c "pytest -p no:cacheprovider /opt/airflow/tests/test_dag_spacex.py"
+
+docker exec -it spacex-pipeline-webserver-1 bash -c "pytest -p no:cacheprovider /opt/airflow/tests/test_dag_spacex_2.py"
+
+
+
